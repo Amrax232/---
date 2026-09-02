@@ -1,0 +1,42 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: lr9_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: friends
+      MYSQL_USER: friends_user
+      MYSQL_PASSWORD: friends_pass
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  php:
+    image: php:8.2-apache
+    container_name: lr9_php
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: friends
+      DB_USER: friends_user
+      DB_PASS: friends_pass
+    ports:
+      - "8082:80"
+    volumes:
+      - ./:/var/www/html
+    command: /bin/bash -lc "docker-php-ext-install mysqli pdo pdo_mysql && apache2-foreground"
+
+volumes:
+  mysql_data:

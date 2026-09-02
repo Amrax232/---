@@ -1,0 +1,125 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+#menu {
+    margin-bottom: 20px;
+}
+
+#menu a, #submenu a {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: #fff;
+    text-decoration: none;
+    margin-right: 5px;
+    border-radius: 4px;
+}
+
+#menu a.selected, #submenu a.selected {
+    background-color: #ff0000;
+}
+
+#submenu a {
+    padding: 4px 10px;
+    font-size: 0.9em;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 10px;
+}
+
+table th, table td {
+    border: 1px solid #ccc;
+    padding: 6px;
+    text-align: left;
+}
+
+table th {
+    background-color: #f2f2f2;
+}
+
+#pages {
+    margin-top: 10px;
+}
+
+#pages a, #pages span {
+    display: inline-block;
+    padding: 4px 10px;
+    border: 1px solid #ccc;
+    margin-right: 4px;
+    text-decoration: none;
+    color: #007bff;
+}
+
+#pages a:hover {
+    border: 2px solid #007bff;
+    padding: 3px 9px; /* чтобы размер не менялся */
+}
+
+#pages span {
+    background-color: #f2f2f2;
+    border-color: #999;
+    color: #333;
+}
+
+form input, form textarea, form select {
+    display: block;
+    margin: 5px 0;
+    padding: 5px;
+    width: 300px;
+}
+
+form textarea {
+    height: 60px;
+}
+
+form input[type="submit"] {
+    width: auto;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.error {
+    color: #ff0000;
+    font-weight: bold;
+}
+
+.ok {
+    color: #008000;
+    font-weight: bold;
+}
+
+#edit_links a, #edit_links div {
+    display: inline-block;
+    padding: 4px 8px;
+    margin: 2px;
+    border: 1px solid #ccc;
+    text-decoration: none;
+    color: #007bff;
+}
+
+#edit_links div.current {
+    background-color: #ffcccc;
+    border-color: #ff0000;
+    font-weight: bold;
+}
+
+#delete_links a {
+    display: inline-block;
+    padding: 4px 8px;
+    margin: 2px;
+    border: 1px solid #ccc;
+    text-decoration: none;
+    color: #007bff;
+}
+
+#delete_links a:hover {
+    background-color: #f0f0f0;
+}
